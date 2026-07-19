@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+    <title>Invitación de Boda | Mayra e Isaac</title>
+
+    <!-- A-Frame -->
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+    <!-- Configuración y utilidades -->
+    <script src="./js/config.js"></script>
+    <script src="./js/utilidades.js"></script>
+
+    <!-- Componentes del proyecto -->
+    <script src="./js/lluvia.js"></script>
+    <script src="./js/escena.js"></script>
+    <script src="./js/app.js"></script>
+
+    <!-- AR.js -->
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="./css/estilos.css">
+
+</head>
+
+<body>
+
+<a-scene
+    embedded
+    vr-mode-ui="enabled: false"
+    renderer="
+        antialias: true;
+        alpha: true;
+        colorManagement: true;
+        physicallyCorrectLights: false
+    "
+    arjs="
+        trackingMethod: best;
+        sourceType: webcam;
+        debugUIEnabled: false;
+    ">
+
+    <!-- Recursos -->
+
+    <a-assets timeout="30000">
+
+        <img
+            id="imagen-invitacion"
+            src="./images/invitacion.png"
+            alt="Invitación de boda">
+
+        <a-asset-item
+            id="modelo-hoja"
+            src="./models/hoja.glb">
+        </a-asset-item>
+
+    </a-assets>
+
+    <!-- Marcador Hiro -->
+
+    <a-marker
+        preset="hiro"
+        control-escena-ar>
+
+        <!-- Iluminación -->
+
+        <a-light
+            type="ambient"
+            color="#FFFFFF"
+            intensity="1.20">
+        </a-light>
+
+        <a-light
+            type="directional"
+            color="#FFD7A0"
+            intensity="0.90"
+            position="-2 4 3">
+        </a-light>
+
+        <!-- Invitación 2D en proporción aproximada A4 -->
+
+        <a-plane
+            id="plano-invitacion"
+            position="0 0.01 0"
+            rotation="-90 0 0"
+            width="1.48"
+            height="2.09"
+            material="
+                src: #imagen-invitacion;
+                shader: flat;
+                side: double;
+                transparent: false
+            ">
+        </a-plane>
+
+        <!-- CAPA 3 — Lejana -->
+
+        <a-entity
+            lluvia-profundidad="
+                cantidad: 11;
+                profundidad: 0.18;
+                velocidadMinima: 8500;
+                velocidadMaxima: 11500;
+                anchoZona: 2.65;
+                inicioZ: -1.30;
+                finalZ: 1.35;
+                deriva: 0.10;
+                opacidad: 0.72;
+                desfaseMaximo: 9000
+            ">
+        </a-entity>
+
+        <!-- CAPA 2 — Intermedia -->
+
+        <a-entity
+            lluvia-profundidad="
+                cantidad: 10;
+                profundidad: 0.38;
+                velocidadMinima: 6500;
+                velocidadMaxima: 9000;
+                anchoZona: 2.55;
+                inicioZ: -1.25;
+                finalZ: 1.40;
+                deriva: 0.14;
+                opacidad: 0.88;
+                desfaseMaximo: 7500
+            ">
+        </a-entity>
+
+        <!-- CAPA 1 — Cercana -->
+
+        <a-entity
+            lluvia-profundidad="
+                cantidad: 9;
+                profundidad: 0.65;
+                velocidadMinima: 5000;
+                velocidadMaxima: 7200;
+                anchoZona: 2.45;
+                inicioZ: -1.20;
+                finalZ: 1.45;
+                deriva: 0.18;
+                opacidad: 1;
+                desfaseMaximo: 6000
+            ">
+        </a-entity>
+
+    </a-marker>
+
+    <!-- Cámara -->
+
+    <a-entity camera></a-entity>
+
+</a-scene>
+
+</body>
+
+</html>c
