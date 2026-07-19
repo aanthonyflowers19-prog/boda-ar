@@ -18,7 +18,7 @@
     <script src="./js/config.js"></script>
     <script src="./js/utilidades.js"></script>
 
-    <!-- Componentes del proyecto -->
+    <!-- Componentes -->
     <script src="./js/lluvia.js"></script>
     <script src="./js/escena.js"></script>
     <script src="./js/app.js"></script>
@@ -48,8 +48,6 @@
         debugUIEnabled: false;
     ">
 
-    <!-- Recursos -->
-
     <a-assets timeout="30000">
 
         <img
@@ -64,7 +62,6 @@
 
     </a-assets>
 
-    <!-- Marcador Hiro -->
 
     <a-marker
         preset="hiro"
@@ -74,6 +71,7 @@
         smooth-tolerance="0.01"
         smooth-threshold="5"
         control-escena-ar>
+
 
         <!-- Iluminación -->
 
@@ -90,14 +88,15 @@
             position="-2 4 3">
         </a-light>
 
-        <!-- Invitación 2D en proporción aproximada A4 -->
+
+        <!-- Invitación A4 vertical -->
 
         <a-plane
             id="plano-invitacion"
             position="0 0.03 0"
             rotation="-90 0 0"
             width="5.40"
-            height="3.394"
+            height="7.636"
             material="
                 src: #imagen-invitacion;
                 shader: flat;
@@ -106,7 +105,8 @@
             ">
         </a-plane>
 
-        <!-- CAPA 3 — Lejana -->
+
+        <!-- CAPA LEJANA -->
 
         <a-entity
             lluvia-profundidad="
@@ -114,16 +114,17 @@
                 profundidad: 0.18;
                 velocidadMinima: 8500;
                 velocidadMaxima: 11500;
-                anchoZona: 21.00;
-                inicioZ: -11.50;
-                finalZ: 11.50;
+                anchoZona: 7.00;
+                inicioZ: -4.50;
+                finalZ: 4.50;
                 deriva: 0.10;
                 opacidad: 0.72;
                 desfaseMaximo: 9000
             ">
         </a-entity>
 
-        <!-- CAPA 2 — Intermedia -->
+
+        <!-- CAPA INTERMEDIA -->
 
         <a-entity
             lluvia-profundidad="
@@ -131,16 +132,17 @@
                 profundidad: 0.38;
                 velocidadMinima: 6500;
                 velocidadMaxima: 9000;
-                anchoZona: 20.00;
-                inicioZ: -11.00;
-                finalZ: 11.75;
+                anchoZona: 6.80;
+                inicioZ: -4.30;
+                finalZ: 4.70;
                 deriva: 0.14;
                 opacidad: 0.88;
                 desfaseMaximo: 7500
             ">
         </a-entity>
 
-        <!-- CAPA 1 — Cercana -->
+
+        <!-- CAPA CERCANA -->
 
         <a-entity
             lluvia-profundidad="
@@ -148,9 +150,9 @@
                 profundidad: 0.65;
                 velocidadMinima: 5000;
                 velocidadMaxima: 7200;
-                anchoZona: 19.00;
-                inicioZ: -10.50;
-                finalZ: 12.00;
+                anchoZona: 6.50;
+                inicioZ: -4.20;
+                finalZ: 4.80;
                 deriva: 0.18;
                 opacidad: 1;
                 desfaseMaximo: 6000
@@ -159,7 +161,6 @@
 
     </a-marker>
 
-    <!-- Cámara -->
 
     <a-entity camera></a-entity>
 
@@ -167,4 +168,4 @@
 
 </body>
 
-</html>c
+</html>

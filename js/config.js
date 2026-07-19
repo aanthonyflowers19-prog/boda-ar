@@ -2,7 +2,7 @@
 
 window.BODA_AR_CONFIG = Object.freeze({
     hojas: {
-        tamanoFisico: 0.145,
+        tamanoFisico: 0.725,
 
         colores: [
             "#C95022",
