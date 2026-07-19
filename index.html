@@ -68,6 +68,11 @@
 
     <a-marker
         preset="hiro"
+        emitevents="true"
+        smooth="true"
+        smooth-count="10"
+        smooth-tolerance="0.01"
+        smooth-threshold="5"
         control-escena-ar>
 
         <!-- Iluminación -->
@@ -91,8 +96,8 @@
             id="plano-invitacion"
             position="0 0.01 0"
             rotation="-90 0 0"
-            width="1.48"
-            height="2.09"
+            width="1.00"
+            height="1.414"
             material="
                 src: #imagen-invitacion;
                 shader: flat;
