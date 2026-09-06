@@ -89,21 +89,30 @@
         </a-light>
 
 
-        <!-- Invitación A4 vertical -->
+        <!-- CONTENEDOR DE LA INVITACIÓN -->
 
-        <a-plane
-            id="plano-invitacion"
-            position="0 0.03 0"
-            rotation="-90 0 0"
-            width="5.40"
-            height="7.636"
-            material="
-                src: #imagen-invitacion;
-                shader: flat;
-                side: double;
-                transparent: false
-            ">
-        </a-plane>
+<a-entity
+    id="contenedor-invitacion"
+    position="0 0 0"
+    scale="1.50 1.50 1.50">
+
+    <!-- Invitación A4 vertical -->
+
+    <a-plane
+        id="plano-invitacion"
+        position="0 0.03 0"
+        rotation="-90 0 0"
+        width="5.40"
+        height="7.636"
+        material="
+            src: #imagen-invitacion;
+            shader: flat;
+            side: double;
+            transparent: false
+        ">
+    </a-plane>
+
+</a-entity>
 
 
         <!-- CAPA LEJANA -->
